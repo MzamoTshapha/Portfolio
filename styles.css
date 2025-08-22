@@ -1,0 +1,27 @@
+    .table-container{
+
+        display: flex;
+        gap: 0px;
+        padding: 20px;
+        overflow-x: auto;
+    }
+    
+    .column{
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        min-width: 10px;
+        width: 900px
+    }
+    
+    .big-text {
+      font-size: 20px; /* Larger font size */
+      font-family: Arial, Helvetica, sans-serif; /* Fallback to sans-serif if Arial is unavailable */
+      font-weight: bold; /* Makes text bold */
+      color:rgb(32, 211, 202)
+    }
+
+    body {
+    background-color: #222244; /* Change to any color you like */
+    }
+

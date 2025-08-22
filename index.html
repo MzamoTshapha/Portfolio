@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mzamo Owen Tshapha | ICT Specialist</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --accent: #3b82f6;
+            --text: #f1f5f9;
+            --glow: rgba(59, 130, 246, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+            transition: background 0.4s;
+        }
+
+        /* Cursor trail effect */
+        .cursor-trail {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            pointer-events: none;
+            mix-blend-mode: screen;
+            transform: translate(-50%, -50);
+            z-index: 9999;
+            opacity: 0.7;
+            transition: width 0.2s, height 0.2s;
+        }
+
+        /* Card tilt effect - VERTICAL ONLY */
+        .tilt-card {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: transform 0.1s;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+
+    
+
+
+
+
+        /* Glow effect for the section without card */
+        .glow-section {
+            position: relative;
+        }
+
+        .glow-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom, #000000, #1e3a8a); /* Black to dark blue */
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow-section.in-view::before {
+            opacity: 0.7;
+        }
+
+
+
+
+
+
+
+
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 1.5rem 0;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.03em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin: 1.8rem 0 1.2rem;
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        p {
+            margin: 1rem 0;
+            max-width: 700px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .skill-item {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+            padding: 1.2rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: #93c5fd;
+        }
+
+        .skill-percentage {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(59, 130, 246, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .skill-level {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-align: right;
+            font-style: italic;
+        }
+
+        .skill-item:hover .skill-progress {
+            transform: scaleX(1);
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 1.8rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+        }
+
+        .project-card h3 {
+            color: #93c5fd;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-card h3::before {
+            content: "▹";
+            color: var(--accent);
+        }
+
+        .demo-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(96, 165, 250, 0.3);
+            transition: all 0.2s;
+        }
+
+        .demo-link:hover {
+            color: #93c5fd;
+            border-bottom-color: #93c5fd;
+        }
+
+        .credentials {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .credentials p {
+            margin: 0.5rem 0;
+        }
+
+        .contact {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 2rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px var(--glow);
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 7px 20px var(--glow);
+            background: #2563eb;
+        }
+
+        /* NEW: Image hover gallery styles - VERTICAL VERSION */
+        .image-gallery {
+            position: absolute;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            border-left: 2px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .project-card:hover .image-gallery {
+            opacity: 1;
+            visibility: visible;
+            right: 0;
+        }
+
+        .gallery-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        /* MODIFIED: Vertical gallery layout */
+        .gallery-slides {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: auto;
+        }
+
+        .gallery-slide {
+            width: 100%;
+            height: 120px; /* Reduced height to fit all images vertically */
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            opacity: 1 !important;
+            transition: transform 0.2s;
+        }
+
+
+        
+
+        
+
+        .gallery-slide:hover {
+            transform: scale(1.03);
+        }
+
+        /* HIDE the navigation dots since we're showing all images */
+        .gallery-nav {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .card { padding: 1.5rem; }
+            .skills-container { grid-template-columns: 1fr; }
+            
+            /* Adjust gallery for mobile */
+            .image-gallery {
+                position: relative;
+                width: 100%;
+                height: auto;
+                right: 0;
+                opacity: 1;
+                visibility: visible;
+                margin-top: 15px;
+                border-left: none;
+                border-top: 2px solid var(--accent);
+                border-radius: 0 0 12px 12px;
+                padding: 10px;
+            }
+            
+            .gallery-slides {
+                gap: 8px;
+            }
+            
+            .gallery-slide {
+                height: 100px;
+            }
+            
+            .project-card:hover .image-gallery {
+                right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cursor trail elements -->
+    <div class="cursor-trail" id="cursor1"></div>
+    <div class="cursor-trail" id="cursor2" style="width: 15px; height: 15px; background: #60a5fa; opacity: 0.5;"></div>
+    <div class="cursor-trail" id="cursor3" style="width: 10px; height: 10px; background: #93c5fd; opacity: 0.3;"></div>
+
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+        <header class="card tilt-card">
+            <h1>Mzamo Owen Tshapha</h1>
+            <p style="font-size: 1.4rem; color: #94a3b8;">ICT Specialist | Azure Cloud Expert | Full-Stack Developer</p>
+            <p>Durban-based technologist building innovative solutions for real-world problems. Microsoft Certified (AZ-900) with hands-on experience in cloud infrastructure, networking, and full-stack development.</p>
+        </header>
+        
+        <section class="card tilt-card">
+            <h2>Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Microsoft Azure</span>
+                        <span class="skill-percentage" id="azure-percent">0%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 89%"></div>
+                    </div>
+                    <div class="skill-level">Expert</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Cloud Networking</span>
+                        <span class="skill-percentage" id="cloud-percent">0%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 92%"></div>
+                    </div>
+                    <div class="skill-level">Advanced</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">JavaScript</span>
+                        <span class="skill-percentage" id="js-percent">0%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 98%"></div>
+                    </div>
+                    <div class="skill-level">Advanced</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Python</span>
+                        <span class="skill-percentage" id="python-percent">0%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                    <div class="skill-level">Advanced</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">HTML5/CSS3</span>
+                        <span class="skill-percentage" id="html-percent">0%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 99%"></div>
+                    </div>
+                    <div class="skill-level">Expert</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">C#</span>
+                        <span class="skill-percentage" id="csharp-percent">0%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 83%"></div>
+                    </div>
+                    <div class="skill-level">Intermediate</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">MySQL</span>
+                        <span class="skill-percentage" id="sql-percent">0%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 97%"></div>
+                    </div>
+                    <div class="skill-level">Advanced</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">GitHub</span>
+                        <span class="skill-percentage" id="github-percent">0%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 100%"></div>
+                    </div>
+                    <div class="skill-level">Advanced</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card tilt-card">
+            <h2>Featured Projects</h2>
+            <div class="projects">
+                <div class="project-card">
+                    <h3>Face Recognition Attendance System</h3>
+                    <p>Advanced web-based system where students are automatically marked present for the current lecture by face recognition. Lecturers only need to log in, ensuring a seamless, secure, and professional attendance process. Built with and powered by Azure AI services for robust and scalable facial recognition.</p>
+                    
+                    <p><strong>This is a sample of a fully functional application:</strong></p>
+                    <a href="https://mzamotshapha.github.io/Face_Recog_Attendance_System/" target="_blank" class="demo-link">View Live Demo</a>
+                    <div class="credentials">
+                        <p><strong>Demo Credentials:</strong></p>
+                        <p>Admin Access: username: <code>admin</code>, password: <code>admin123</code></p>
+                        <p>Lecturer Access: username: <code>lecturer</code>, password: <code>lecturer123</code></p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>Bursary, Learnership & Scholarship Application App</h3>
+                    <p>User-friendly platform allowing learners to register and select their category for bursary, learnership, or scholarship applications. Streamlines the application process, providing a professional, efficient experience for both applicants and administrators. Developed with React Native and Azure Mobile Services.</p>
+                         <!-- Image gallery for this project - VERTICAL VERSION -->
+                        <div class="image-gallery">
+                            <h4 class="gallery-title">Project Screenshots</h4>
+                            <div class="gallery-slides">
+                                <div class="gallery-slide" style="background-image: url('Image1.jpg');"></div>
+                                <div class="gallery-slide" style="background-image: url('Image2.jpg');"></div>
+                                <div class="gallery-slide" style="background-image: url('Image3.jpg');"></div>
+                            </div>
+                        </div>
+                </div>
+                <div class="project-card">
+                    <h3>Air Drawing Application</h3>
+                    <p>AerialSketch is an innovative computer vision project that transforms human hand gestures into a digital drawing tool. By leveraging a standard webcam, this application allows users to draw in a three-dimensional airspace, translating their movements into real-time digital art on a 2D canvas. It serves as a compelling proof-of-concept for intuitive human-computer interaction (HCI), blending creativity with cutting-edge technology.
+
+                        Built with <strong>Python, OpenCV, and MediaPipe, </strong>strong>the system provides a robust and interactive experience that demonstrates the potential of gesture-based controls beyond traditional input devices.</p>
+                    
+                    <!-- Image gallery for this project - VERTICAL VERSION -->
+                    <div class="image-gallery">
+                        <h4 class="gallery-title">Project Screenshots</h4>
+                        <div class="gallery-slides">
+                            <div class="gallery-slide" style="background-image: url('1st Image.jpg');"></div>
+                            <div class="gallery-slide" style="background-image: url('2nd image.jpg');"></div>
+                            <div class="gallery-slide" style="background-image: url('3rd Image.jpg');"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>Unity Game Development</h3>
+                    <p>Developed a fully functional game using Unity, demonstrating strong skills in 3D/2D game mechanics, interactive design, and object-oriented programming principles. A professional showcase of creativity and technical expertise.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card tilt-card">
+            <h2>Achievements</h2>
+            <p>🏆 DUT Team Award for Best Project (3rd Year)</p>
+            <p>🔧 Solved critical GitHub issues for enterprise clients (rewarded for contributions)</p>
+            <p>💡 Developed 8+ production-ready applications solving local business challenges</p>
+            <p>🎓 Microsoft Certified: Azure Fundamentals (AZ-900)</p>
+            <p>🎓 DUT Bachelor In ICT</p>
+            <p>🎓 FNB Certified Full-stack Developer</p>
+        </section>
+
+
+
+        <div class="contact">
+            <h2 style="display: inline-block;">Let's build something amazing !</h2>
+        </div>
+
+        <div class="glow-section" style="display: flex; gap: 6rem; position: relative;">
+            <!-- Main content -->
+            <div style="flex: 1;">
+                <p>
+                    I'm a developer passionate about crafting accessible, pixel-perfect user interfaces that merge thoughtful design with robust engineering. My interests extend into <b>AI and robotics</b>, where I enjoy building solutions that are both innovative and practical.
+                </p>
+                <p>
+                    I contribute to the development and maintenance of advanced web components that power <b>Azure front-end and back-end</b>, ensuring our platform aligns with accessibility standards, security, and best practices to deliver inclusive user experiences.
+                </p>
+                <p>
+                    Outside of work, I enjoy spending time with friends, working on cars (yes, spinning a gusheshe is my favorite part as iLokish 🚗💨), and lending a hand at my cousin's small phone repair business.
+                    <br>
+                    <br>
+                </p>
+            </div>
+            
+            <!-- Social icons - vertical layout -->
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 3.5rem; padding-top: 1rem;">
+                <!-- GitHub -->
+                <a href="https://github.com/MzamoTshapha" target="_blank" aria-label="GitHub" style="color: #94a3b8; text-decoration: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </a>
+                
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/mzamo-tshapha101/" target="_blank" aria-label="LinkedIn" style="color: #94a3b8; text-decoration: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="https://instagram.com/yourusername  " target="_blank" aria-label="Instagram" style="color: #94a3b8; text-decoration: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+            </div>
+        </div>
+  </div>
+
+
+    <script>
+
+
+        // Intersection Observer for glow effect
+        const glowSection = document.querySelector('.glow-section');
+        if (glowSection) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    } else {
+                        entry.target.classList.remove('in-view');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            observer.observe(glowSection);
+}
+
+
+
+        // Cursor trail effect
+        const cursors = document.querySelectorAll('.cursor-trail');
+        document.addEventListener('mousemove', e => {
+            cursors.forEach(cursor => {
+                const speed = cursor === document.getElementById('cursor1') ? 0.1 : 
+                            cursor === document.getElementById('cursor2') ? 0.3 : 0.6;
+                
+                const x = e.clientX - cursor.offsetWidth/2;
+                const y = e.clientY - cursor.offsetHeight/2;
+                
+                cursor.style.transform = `translate(${x}px, ${y}px)`;
+                cursor.style.transition = `transform ${speed}s ease`;
+            });
+        });
+
+        // Background pulse on scroll
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            document.body.style.background = `linear-gradient(to bottom, 
+                ${scrollPos > 100 ? '#0f172a' : '#1e293b'}, 
+                #0f172a)`;
+        });
+
+        // Skill percentage animation
+        const skillItems = document.querySelectorAll('.skill-item');
+        const skillPercentages = {
+            'azure-percent': 89,
+            'cloud-percent': 92,
+            'js-percent': 98,
+            'python-percent': 95,
+            'html-percent': 99,
+            'csharp-percent': 83,
+            'sql-percent': 97,
+            'github-percent': 100
+        };
+
+        skillItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const percentElement = item.querySelector('.skill-percentage');
+                const id = percentElement.id;
+                const targetPercent = skillPercentages[id];
+                
+                let currentPercent = 0;
+                const increment = targetPercent / 20;
+                
+                const interval = setInterval(() => {
+                    currentPercent += increment;
+                    if (currentPercent >= targetPercent) {
+                        currentPercent = targetPercent;
+                        clearInterval(interval);
+                    }
+                    percentElement.textContent = Math.round(currentPercent) + '%';
+                }, 50);
+            });
+
+            item.addEventListener('mouseleave', () => {
+                const percentElement = item.querySelector('.skill-percentage');
+                percentElement.textContent = '0%';
+            });
+        });
+    </script>
+</body>
+</html>
